@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 
-export default function Navbar() {
+export default function Navbar({
+  onOpenImportPage,
+  onGoHome,
+  onGoFinance,
+  solid = false,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
+    { name: "Home", href: "/car-selling/" },
     { name: "Stock", href: "#stock" },
     { name: "Warranty", href: "#warranty" },
-    { name: "Finance", href: "#finance" },
-    { name: "Import & Registration Services", href: "#services" },
+    { name: "Finance", href: "/car-selling/finance" },
+    { name: "Import & Registration Services", href: "/car-selling/import-services" },
     { name: "About Us", href: "#about" },
     { name: "Blog", href: "#blog" },
     { name: "Contact Us", href: "#contact" },
@@ -27,17 +32,55 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleLinkClick = (e, linkName, closeMobileMenu = false) => {
+    if (linkName === "Import & Registration Services" && onOpenImportPage) {
+      e.preventDefault();
+      if (closeMobileMenu) setMenuOpen(false);
+      onOpenImportPage();
+      return;
+    }
+
+    if (linkName === "Finance" && onGoFinance) {
+      e.preventDefault();
+      if (closeMobileMenu) setMenuOpen(false);
+      onGoFinance();
+      return;
+    }
+
+    if (linkName === "Home" && onGoHome) {
+      e.preventDefault();
+      if (closeMobileMenu) setMenuOpen(false);
+      onGoHome();
+      return;
+    }
+
+    if (closeMobileMenu) {
+      setMenuOpen(false);
+    }
+  };
+
+  const isHomePage =
+    window.location.pathname === "/car-selling/" ||
+    window.location.pathname === "/car-selling" ||
+    window.location.pathname === "/";
+
+  const isBlue = scrolled || solid || !isHomePage;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        isBlue
           ? "bg-[#04A0FF] text-white shadow-lg"
           : "bg-transparent text-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
-        <a href="#home" className="shrink-0">
+        <a
+          href="/car-selling/"
+          onClick={(e) => handleLinkClick(e, "Home", false)}
+          className="shrink-0"
+        >
           <img
             src="https://mikalizaautos.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fheader-logo-2.b289209e.webp&w=1920&q=75"
             alt="Mikaliza Autos Logo"
@@ -51,6 +94,7 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
+              onClick={(e) => handleLinkClick(e, link.name, false)}
               className="group relative py-1 whitespace-nowrap hover:text-white/90 transition-colors duration-200"
             >
               <span>{link.name}</span>
@@ -86,7 +130,7 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => handleLinkClick(e, link.name, true)}
               className="block py-1.5 font-medium capitalize hover:translate-x-1 transition-all duration-200"
             >
               {link.name}

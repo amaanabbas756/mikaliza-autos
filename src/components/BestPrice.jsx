@@ -56,11 +56,11 @@ export default function BestPrice() {
 
             <div className="pt-3">
               <a
-                href="#inventory"
+                href="http://localhost:5173/car-selling/"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold text-[#000] bg-white hover:bg-zinc-100 rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
                 <span>Get Started</span>
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true"></span>
               </a>
             </div>
           </div>

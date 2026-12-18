@@ -1,65 +1,74 @@
+import React from "react";
+import homeVideo from "../home-video.mp4";
+import heroFallback from "../assets/hero.png";
+
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-[85vh] flex items-center overflow-hidden bg-zinc-950 text-white"
-    >
-      {/* Banner Video from public/home-video.mp4 */}
+    <section className="relative w-full min-h-[85vh] flex items-center overflow-hidden bg-zinc-950 text-white">
+      {/* Background Video */}
       <video
-        src="/home-video.mp4"
+        src={homeVideo}
+        poster={heroFallback}
         autoPlay
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* Dark Overlay for Text Readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-zinc-950/65 to-zinc-950/35" />
+      {/* Dark Overlay taake text aur buttons clearly dikhein */}
+      <div className="absolute inset-0 bg-black/50" />
 
-      {/* Hero Content: Left Text + Right Badge */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
-          {/* Left Column */}
-          <div className="max-w-2xl space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-              Proud To Be A Top Rated Dealer
-            </h1>
+      {/* Main Content Container */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+        {/* Left Side: Heading + 3 Buttons */}
+        <div className="max-w-xl">
+          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12] tracking-tight text-white">
+            Proud To Be A
+            <br />
+            Top Rated
+            <br />
+            Dealer
+          </h1>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#finance"
-                className="capitalize px-6 py-3 text-sm sm:text-base font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 rounded-lg transition-all duration-200"
-              >
-                apply finance
-              </a>
+          {/* 3 Compact Buttons (Same Size) */}
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="http://localhost:5173/car-selling/finance"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-black/45 hover:bg-black/65 text-white border border-white/60 backdrop-blur-[2px] transition-all duration-200"
+            >
+              <span>Apply Finance</span>
+              <span aria-hidden="true"></span>
+            </a>
 
-              <a
-                href="#inventory"
-                className="capitalize px-6 py-3 text-sm sm:text-base font-semibold text-white bg-[#04A0FF] hover:bg-[#038ce0] rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200"
-              >
-                explore stock
-              </a>
+            <a
+              href="http://localhost:5173/car-selling/finance"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-[#0ea5e9] hover:bg-[#0284c7] text-white border border-[#0ea5e9] transition-all duration-200"
+            >
+              <span>Explore Stock</span>
+              <span aria-hidden="true"></span>
+            </a>
 
-              <a
-                href="#cars"
-                className="capitalize px-6 py-3 text-sm sm:text-base font-semibold text-white bg-white/10 hover:bg-white hover:text-black backdrop-blur border border-white/30 rounded-lg transition-all duration-200"
-              >
-                see all cars
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column */}
-          <div className="right-section flex justify-start lg:justify-end shrink-0">
-            <img
-              src="https://mikalizaautos.com/brands/autotrader.png"
-              alt="AutoTrader Highly Rated Dealer"
-              className="w-44 sm:w-52 lg:w-100 h-auto rounded-2xl shadow-2xl object-contain"
-            />
+            <a
+              href="http://localhost:5173/car-selling/finance"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-black/45 hover:bg-black/65 text-white border border-white/60 backdrop-blur-[2px] transition-all duration-200"
+            >
+              <span>Sell Your Car</span>
+              <span aria-hidden="true"></span>
+            </a>
           </div>
         </div>
+
+        {/* Right Side: AutoTrader Badge Card */}
+<img
+  src="https://mikalizaautos.com/brands/autotrader.png"
+  alt="AutoTrader"
+  className="w-[350px] h-auto object-contain"
+/>         
       </div>
+
+      {/* Bottom White Rounded Strip (Screenshot ke mutabiq) */}
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-white rounded-t-3xl" />
     </section>
   );
 }
