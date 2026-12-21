@@ -8,6 +8,7 @@ import CompletePeace from "./components/CompletePeace";
 import Practice from "./components/Practice";
 import ImportRegistrationServices from "./components/ImportRegistrationServices";
 import Finance from "./components/Finance";
+import Footer from "./components/Footer";
 
 const BASE_PATH = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
 const IMPORT_SLUG = `${BASE_PATH}/import-services`;
@@ -53,6 +54,12 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const footerProps = {
+    onOpenImportPage: openImportPage,
+    onGoHome: goHome,
+    onGoFinance: goToFinance,
+  };
+
   if (activePage === "home") {
     return (
       <div className="min-h-screen w-full max-w-full overflow-x-clip bg-zinc-950 text-white">
@@ -67,6 +74,7 @@ export default function App() {
         <WhatsAppButton />
         <CompletePeace />
         <Practice onOpenImportPage={openImportPage} />
+        <Footer {...footerProps} />
       </div>
     );
   }
@@ -81,6 +89,8 @@ export default function App() {
           solid={true}
         />
         <Finance />
+        <WhatsAppButton />
+        <Footer {...footerProps} />
       </div>
     );
   }
@@ -94,6 +104,8 @@ export default function App() {
         solid={true}
       />
       <ImportRegistrationServices />
+      <WhatsAppButton />
+      <Footer {...footerProps} />
     </div>
   );
 }
