@@ -8,6 +8,8 @@ const OPENING_HOURS = [
   { day: "Sunday", time: "10:00 am – 6:00 pm" },
 ];
 
+const BASE = "/mikaliza-autos";
+
 export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
   const handleNav = (e, action) => {
     if (typeof action === "function") {
@@ -25,7 +27,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
               <button
                 type="button"
                 onClick={(e) => handleNav(e, onGoHome)}
-                className="text-left focus:outline-none group"
+                className="text-left focus:outline-none group cursor-pointer"
               >
                 <svg
                   viewBox="0 0 280 72"
@@ -202,7 +204,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                 <button
                   type="button"
                   onClick={(e) => handleNav(e, onGoHome)}
-                  className="text-sky-400 underline-offset-2 hover:underline"
+                  className="text-sky-400 underline-offset-2 hover:underline cursor-pointer"
                 >
                   Contact Us
                 </button>
@@ -216,50 +218,46 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
               </h3>
               <ul className="space-y-2.5 text-sm text-zinc-200">
                 <li>
-                  <button
-                    type="button"
+                  <a
+                    href={`${BASE}/`}
                     onClick={(e) => handleNav(e, onGoHome)}
                     className="hover:text-sky-400 transition"
                   >
-                    <a href="http://localhost:5173/mikaliza-autos/">Home</a>
-                  </button>
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${BASE}/import-services`}
+                    onClick={(e) => handleNav(e, onOpenImportPage)}
+                    className="hover:text-sky-400 transition"
+                  >
+                    Import-Services
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${BASE}/finance`}
+                    onClick={(e) => handleNav(e, onGoFinance)}
+                    className="hover:text-sky-400 transition"
+                  >
+                    Finance
+                  </a>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={(e) => handleNav(e, onGoHome)}
-                    className="hover:text-sky-400 transition"
+                    className="hover:text-sky-400 transition cursor-pointer"
                   >
-                   <a href="http://localhost:5173/mikaliza-autos/import-services">Import-Services</a>
+                    About Us
                   </button>
                 </li>
-
-                  <li>
-                  <button
-                    type="button"
-                    onClick={(e) => handleNav(e, onGoHome)}
-                    className="hover:text-sky-400 transition"
-                  >
-                   <a href="http://localhost:5173/mikaliza-autos/finance">Finance</a>
-                  </button>
-                </li>
-
-
-                 <li>
-                  <button
-                    type="button"
-                    onClick={(e) => handleNav(e, onGoHome)}
-                    className="hover:text-sky-400 transition"
-                  >
-                   <a href="http://localhost:5173/mikaliza-autos/finance">About Us</a>
-                  </button>
-                </li>
-
                 <li>
                   <button
                     type="button"
                     onClick={(e) => handleNav(e, onOpenImportPage)}
-                    className="hover:text-sky-400 transition"
+                    className="hover:text-sky-400 transition cursor-pointer"
                   >
                     Stock
                   </button>
@@ -268,7 +266,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                   <button
                     type="button"
                     onClick={(e) => handleNav(e, onGoFinance)}
-                    className="hover:text-sky-400 transition"
+                    className="hover:text-sky-400 transition cursor-pointer"
                   >
                     Sell Your Car
                   </button>
@@ -277,7 +275,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                   <button
                     type="button"
                     onClick={(e) => handleNav(e, onGoFinance)}
-                    className="hover:text-sky-400 transition"
+                    className="hover:text-sky-400 transition cursor-pointer"
                   >
                     Warranty
                   </button>
@@ -286,7 +284,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                   <button
                     type="button"
                     onClick={(e) => handleNav(e, onGoHome)}
-                    className="hover:text-sky-400 transition"
+                    className="hover:text-sky-400 transition cursor-pointer"
                   >
                     Contact us
                   </button>
@@ -295,7 +293,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                   <button
                     type="button"
                     onClick={(e) => handleNav(e, onGoFinance)}
-                    className="hover:text-sky-400 transition"
+                    className="hover:text-sky-400 transition cursor-pointer"
                   >
                     FAQs
                   </button>
