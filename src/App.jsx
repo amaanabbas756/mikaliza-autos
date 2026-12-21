@@ -29,6 +29,15 @@ export default function App() {
   const [activePage, setActivePage] = useState(getPageFromPathname);
 
   useEffect(() => {
+    // --- YAHAN ADD KIYA HAI (404 redirect handle karne ke liye) ---
+    const redirect = sessionStorage.getItem("redirect");
+    if (redirect) {
+      sessionStorage.removeItem("redirect");
+      window.history.replaceState(null, "", redirect);
+      setActivePage(getPageFromPathname());
+    }
+    // -------------------------------------------------------------
+
     const handlePopState = () => {
       setActivePage(getPageFromPathname());
     };
