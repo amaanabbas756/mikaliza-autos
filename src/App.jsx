@@ -9,15 +9,16 @@ import Practice from "./components/Practice";
 import ImportRegistrationServices from "./components/ImportRegistrationServices";
 import Finance from "./components/Finance";
 
-const BASE_PATH = "/car-selling";
+const BASE_PATH = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
 const IMPORT_SLUG = `${BASE_PATH}/import-services`;
 const FINANCE_SLUG = `${BASE_PATH}/finance`;
 
 function getPageFromPathname() {
-  if (window.location.pathname.endsWith("/import-services")) {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (path.endsWith("/import-services")) {
     return "import-services";
   }
-  if (window.location.pathname.endsWith("/finance")) {
+  if (path.endsWith("/finance")) {
     return "finance";
   }
   return "home";
@@ -52,43 +53,47 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  if (activePage === "home") {
+    return (
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-zinc-950 text-white">
+        <Navbar
+          onOpenImportPage={openImportPage}
+          onGoHome={goHome}
+          onGoFinance={goToFinance}
+        />
+        <Hero />
+        <BestPrice />
+        <WhyChooseUs />
+        <WhatsAppButton />
+        <CompletePeace />
+        <Practice onOpenImportPage={openImportPage} />
+      </div>
+    );
+  }
+
+  if (activePage === "finance") {
+    return (
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 text-slate-900 pt-20">
+        <Navbar
+          onOpenImportPage={openImportPage}
+          onGoHome={goHome}
+          onGoFinance={goToFinance}
+          solid={true}
+        />
+        <Finance />
+      </div>
+    );
+  }
+
   return (
-    <>
-      {activePage === "home" ? (
-        <div className="min-h-screen bg-zinc-950 text-white">
-          <Navbar
-            onOpenImportPage={openImportPage}
-            onGoHome={goHome}
-            onGoFinance={goToFinance}
-          />
-          <Hero />
-          <BestPrice />
-          <WhyChooseUs />
-          <WhatsAppButton />
-          <CompletePeace />
-          <Practice onOpenImportPage={openImportPage} />
-        </div>
-      ) : activePage === "finance" ? (
-        <div className="min-h-screen bg-slate-50 text-slate-900 pt-20">
-          <Navbar
-            onOpenImportPage={openImportPage}
-            onGoHome={goHome}
-            onGoFinance={goToFinance}
-            solid={true}
-          />
-          <Finance />
-        </div>
-      ) : (
-        <div className="min-h-screen bg-white text-slate-900 pt-20">
-          <Navbar
-            onOpenImportPage={openImportPage}
-            onGoHome={goHome}
-            onGoFinance={goToFinance}
-            solid={true}
-          />
-          <ImportRegistrationServices />
-        </div>
-      )}
-    </>
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-white text-slate-900 pt-20">
+      <Navbar
+        onOpenImportPage={openImportPage}
+        onGoHome={goHome}
+        onGoFinance={goToFinance}
+        solid={true}
+      />
+      <ImportRegistrationServices />
+    </div>
   );
 }

@@ -9,12 +9,18 @@ export default function Navbar({
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const base = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+  const homeHref = `${base}/`;
+
   const navLinks = [
-    { name: "Home", href: "/car-selling/" },
+    { name: "Home", href: homeHref },
+    {
+      name: "Import & Registration Services",
+      href: `${base}/import-services`,
+    },
+    { name: "Finance", href: `${base}/finance` },
     { name: "Stock", href: "#stock" },
     { name: "Warranty", href: "#warranty" },
-    { name: "Finance", href: "/car-selling/finance" },
-    { name: "Import & Registration Services", href: "/car-selling/import-services" },
     { name: "About Us", href: "#about" },
     { name: "Blog", href: "#blog" },
     { name: "Contact Us", href: "#contact" },
@@ -59,16 +65,15 @@ export default function Navbar({
     }
   };
 
+  const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
   const isHomePage =
-    window.location.pathname === "/car-selling/" ||
-    window.location.pathname === "/car-selling" ||
-    window.location.pathname === "/";
+    normalizedPath === "/" || normalizedPath === (base || "/");
 
   const isBlue = scrolled || solid || !isHomePage;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 max-w-full transition-all duration-300 ${
         isBlue
           ? "bg-[#04A0FF] text-white shadow-lg"
           : "bg-transparent text-white"
@@ -77,14 +82,14 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
         <a
-          href="/car-selling/"
+          href={homeHref}
           onClick={(e) => handleLinkClick(e, "Home", false)}
           className="shrink-0"
         >
           <img
             src="https://mikalizaautos.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fheader-logo-2.b289209e.webp&w=1920&q=75"
             alt="Mikaliza Autos Logo"
-            className="h-[50px] w-auto object-contain"
+            className="h-[50px] w-auto max-w-[180px] object-contain"
           />
         </a>
 
@@ -115,8 +120,9 @@ export default function Navbar({
 
         {/* Mobile / Tablet Hamburger Button */}
         <button
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="xl:hidden p-2 rounded-lg text-white hover:bg-white/15 transition text-xl"
+          className="xl:hidden shrink-0 p-2 rounded-lg text-white hover:bg-white/15 transition text-xl"
           aria-label="Toggle Menu"
         >
           {menuOpen ? "✕" : "☰"}
@@ -125,7 +131,7 @@ export default function Navbar({
 
       {/* Mobile / Tablet Dropdown Menu */}
       {menuOpen && (
-        <div className="xl:hidden bg-[#04A0FF] border-t border-white/20 px-4 py-4 space-y-2.5 text-sm text-white shadow-xl">
+        <div className="xl:hidden bg-[#04A0FF] border-t border-white/20 px-4 py-4 space-y-2.5 text-sm text-white shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
           {navLinks.map((link) => (
             <a
               key={link.name}
