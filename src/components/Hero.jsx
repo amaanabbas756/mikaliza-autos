@@ -34,7 +34,7 @@ export default function Hero() {
           {/* 3 Compact Buttons (Same Size) */}
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <a
-              href="http://localhost:5173/car-selling/finance"
+              href="http://localhost:5173/mikaliza-autos/finance"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-black/45 hover:bg-black/65 text-white border border-white/60 backdrop-blur-[2px] transition-all duration-200"
             >
               <span>Apply Finance</span>
@@ -42,7 +42,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="http://localhost:5173/car-selling/finance"
+              href="http://localhost:5173/mikaliza-autos/finance"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-[#0ea5e9] hover:bg-[#0284c7] text-white border border-[#0ea5e9] transition-all duration-200"
             >
               <span>Explore Stock</span>
@@ -50,7 +50,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="http://localhost:5173/car-selling/finance"
+              href="http://localhost:5173/mikaliza-autos/finance"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-black/45 hover:bg-black/65 text-white border border-white/60 backdrop-blur-[2px] transition-all duration-200"
             >
               <span>Sell Your Car</span>
