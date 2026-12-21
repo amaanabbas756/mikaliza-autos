@@ -112,8 +112,8 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                   >
                     <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z" />
                   </svg>
-                  <a href="tel:07449186664" className="hover:text-sky-400 transition">
-                    0744 918 6664
+                  <a href="tel:03263136943" className="hover:text-sky-400 transition">
+                    03263136943
                   </a>
                 </li>
 
@@ -221,7 +221,7 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                     onClick={(e) => handleNav(e, onGoHome)}
                     className="hover:text-sky-400 transition"
                   >
-                    Home
+                    <a href="http://localhost:5173/mikaliza-autos/">Home</a>
                   </button>
                 </li>
                 <li>
@@ -230,9 +230,31 @@ export default function Footer({ onGoHome, onGoFinance, onOpenImportPage }) {
                     onClick={(e) => handleNav(e, onGoHome)}
                     className="hover:text-sky-400 transition"
                   >
-                    About us
+                   <a href="http://localhost:5173/mikaliza-autos/import-services">Import-Services</a>
                   </button>
                 </li>
+
+                  <li>
+                  <button
+                    type="button"
+                    onClick={(e) => handleNav(e, onGoHome)}
+                    className="hover:text-sky-400 transition"
+                  >
+                   <a href="http://localhost:5173/mikaliza-autos/finance">Finance</a>
+                  </button>
+                </li>
+
+
+                 <li>
+                  <button
+                    type="button"
+                    onClick={(e) => handleNav(e, onGoHome)}
+                    className="hover:text-sky-400 transition"
+                  >
+                   <a href="http://localhost:5173/mikaliza-autos/finance">About Us</a>
+                  </button>
+                </li>
+
                 <li>
                   <button
                     type="button"
