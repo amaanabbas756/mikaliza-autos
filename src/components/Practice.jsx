@@ -140,9 +140,9 @@
           <h5 className="text-sm font-bold uppercase tracking-wider text-[#07a6e0]">
             The Turnkey Journey
           </h5>
-          <h2 className="text-[42px] leading-tight font-extrabold normal-case tracking-tight text-[#000]">
-            From Port Discharge to Driving on UK <br /> Roads
-          </h2>
+          <h2 className="text-2xl sm:text-3xl md:text-[42px] leading-tight font-extrabold normal-case tracking-tight text-[#000] text-left">
+  From Port Discharge to Driving on UK <br className="hidden sm:inline" /> Roads
+</h2>
           <p className="text-slate-600 max-w-2xl leading-relaxed">
             How Mikaliza Autos transforms complex international logistics and
             government bureaucracy into a stress-free 4-step experience.
