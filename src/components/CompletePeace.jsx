@@ -8,7 +8,7 @@ export default function CompletePeace() {
   ];
 
   return (
-    <section className="bg-[#04A0FF] text-white py-16 px-12 py-1">
+    <section className="bg-[#04A0FF] text-white py-12 md:py-16 px-5 md:px-12">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         {/* Left Column */}
         <div>

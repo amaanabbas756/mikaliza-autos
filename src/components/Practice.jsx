@@ -61,7 +61,7 @@
   return (
     <>
       {/* First Section */}
-      <section className="py-12 px-12 bg-white text-slate-900">
+      <section className="py-12 px-5 md:px-12 bg-white text-slate-900">
         <div className="flex flex-col md:flex-row items-start gap-8">
           {/* Left Column (50%) */}
           <div className="w-full md:w-1/2 flex flex-col justify-start space-y-6">
