@@ -83,4 +83,3 @@ export default function Hero({ onGoFinance, onOpenImportPage }) {
     </section>
   );
 }
-h
