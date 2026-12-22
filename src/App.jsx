@@ -77,7 +77,7 @@ export default function App() {
           onGoHome={goHome}
           onGoFinance={goToFinance}
         />
-        <Hero />
+        <Hero onGoFinance={goToFinance} onOpenImportPage={openImportPage} />
         <BestPrice />
         <WhyChooseUs />
         <WhatsAppButton />
