@@ -81,5 +81,7 @@ export default function Hero({ onGoFinance, onOpenImportPage }) {
       {/* Bottom White Rounded Strip */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-white rounded-t-3xl" />
     </section>
+
+    
   );
 }
