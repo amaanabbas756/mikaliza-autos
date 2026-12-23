@@ -137,16 +137,16 @@
       {/* Second Section */}
       <section className="py-12 px-6 bg-white text-slate-900">
         <div className="max-w-3xl mx-auto flex flex-col items-center text-center space-y-3">
-          <h5 className="text-sm font-bold uppercase tracking-wider text-[#07a6e0]">
-            The Turnkey Journey
-          </h5>
+         <h5 className="text-sm font-bold uppercase tracking-wider text-[#07a6e0] text-left">
+  The Turnkey Journey
+</h5>
           <h2 className="text-2xl sm:text-3xl md:text-[42px] leading-tight font-extrabold normal-case tracking-tight text-[#000] text-left">
   From Port Discharge to Driving on UK <br className="hidden sm:inline" /> Roads
 </h2>
-          <p className="text-slate-600 max-w-2xl leading-relaxed">
-            How Mikaliza Autos transforms complex international logistics and
-            government bureaucracy into a stress-free 4-step experience.
-          </p>
+          <p className="text-slate-600 max-w-2xl leading-relaxed text-left">
+  How Mikaliza Autos transforms complex international logistics and
+  government bureaucracy into a stress-free 4-step experience.
+</p>
         </div>
 
         {/* 4 Cards Row */}
