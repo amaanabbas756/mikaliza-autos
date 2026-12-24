@@ -241,6 +241,21 @@ export default function App() {
           </div>
         </section>
 
+        <section className="bg-[#f9f9f9] flex items-center gap-5 py-[50px] px-[20px]">
+  <div className="bg-[#ba004a] w-[25%] h-[300px] rounded-[10px] py-[50px] px-[20px]">
+    <h1>01</h1>
+  </div>
+  <div className="bg-[#ba004a] w-[25%] h-[300px] rounded-[10px] py-[50px] px-[20px]">
+    <h1>02</h1>
+  </div>
+  <div className="bg-[#ba004a] w-[25%] h-[300px] rounded-[10px] py-[50px] px-[20px]">
+    <h1>03</h1>
+  </div>
+  <div className="bg-[#ba004a] w-[25%] h-[300px] rounded-[10px] py-[50px] px-[20px]">
+    <h1>04</h1>
+  </div>
+</section>
+
         <Footer {...footerProps} />
       </div>
     );
